@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Ghost Job Filter",
+  "version": "2.3.0",
+  "description": "Filter out ghost jobs, reposted listings, and low-quality job posts on LinkedIn",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "*://www.linkedin.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://www.linkedin.com/jobs/*",
+        "*://www.linkedin.com/jobs",
+        "*://www.linkedin.com/jobs/search/*"
+      ],
+      "js": ["content/keywords.js", "content/content.js"],
+      "css": ["styles/inject.css"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
+

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ghost Job Filter</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-brand">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2C7.58 2 4 5.58 4 10v11c0 .55.45 1 1 1 .28 0 .53-.11.71-.29L7.41 20l1.88 1.71c.39.35.99.35 1.38 0L12 20.5l1.33 1.21c.39.35.99.35 1.38 0L16.59 20l1.7 1.71c.18.18.43.29.71.29.55 0 1-.45 1-1V10c0-4.42-3.58-8-8-8z"/>
+          <circle cx="9" cy="10" r="1.5" fill="currentColor"/>
+          <circle cx="15" cy="10" r="1.5" fill="currentColor"/>
+        </svg>
+        <h1>Ghost Job Filter</h1>
+      </div>
+      <label class="toggle">
+        <input type="checkbox" id="extensionEnabled" checked>
+        <span class="toggle-slider"></span>
+      </label>
+    </header>
+
+    <!-- Filters Section -->
+    <section class="filters">
+      <div class="section-header">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+        </svg>
+        <h2>Filters</h2>
+      </div>
+      <div class="filter-list">
+        <div class="filter-item">
+          <label>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="1" x2="12" y2="23"/>
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+            </svg>
+            <div class="checkbox-wrapper">
+              <input type="checkbox" id="filterNoSalary" checked>
+              <div class="checkbox-custom">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </div>
+            </div>
+            <span class="filter-text">Hide jobs without salary</span>
+          </label>
+        </div>
+        <div class="filter-item">
+          <label>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+              <line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="8" y1="2" x2="8" y2="6"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+            <div class="checkbox-wrapper">
+              <input type="checkbox" id="filterOldJobs" checked>
+              <div class="checkbox-custom">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </div>
+            </div>
+            <span class="filter-text">Hide jobs older than</span>
+          </label>
+          <div class="select-wrapper">
+            <select id="maxAgeDays">
+              <option value="3">3 days</option>
+              <option value="7">7 days</option>
+              <option value="14">14 days</option>
+              <option value="30" selected>30 days</option>
+              <option value="60">60 days</option>
+            </select>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </div>
+        </div>
+        <div class="filter-item">
+          <label>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10"/>
+              <polyline points="1 20 1 14 7 14"/>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+            </svg>
+            <div class="checkbox-wrapper">
+              <input type="checkbox" id="filterReposted" checked>
+              <div class="checkbox-custom">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </div>
+            </div>
+            <span class="filter-text">Warn on repost patterns</span>
+          </label>
+        </div>
+        <div class="filter-item">
+          <label>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+              <line x1="12" y1="9" x2="12" y2="13"/>
+              <line x1="12" y1="17" x2="12.01" y2="17"/>
+            </svg>
+            <div class="checkbox-wrapper">
+              <input type="checkbox" id="filterExpMismatch" checked>
+              <div class="checkbox-custom">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </div>
+            </div>
+            <span class="filter-text">Flag experience mismatches</span>
+          </label>
+        </div>
+        <div class="filter-item">
+          <label>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+            <div class="checkbox-wrapper">
+              <input type="checkbox" id="filterEasyApply">
+              <div class="checkbox-custom">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </div>
+            </div>
+            <span class="filter-text">Filter Easy Apply jobs</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Display Mode Section -->
+    <section class="display-mode">
+      <div class="section-header">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+        <h2>Display Mode</h2>
+      </div>
+      <div class="radio-group">
+        <div class="radio-option">
+          <input type="radio" name="displayMode" id="modeBadge" value="badge" checked>
+          <label class="radio-label" for="modeBadge">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+              <line x1="7" y1="7" x2="7.01" y2="7"/>
+            </svg>
+            <span>Show with badge</span>
+          </label>
+        </div>
+        <div class="radio-option">
+          <input type="radio" name="displayMode" id="modeHide" value="hide">
+          <label class="radio-label" for="modeHide">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+              <line x1="1" y1="1" x2="23" y2="23"/>
+            </svg>
+            <span>Hide completely</span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Insights Section -->
+    <section class="insights">
+      <div class="section-header">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+          <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+        </svg>
+        <h2>Insights</h2>
+      </div>
+      <div class="keyword-section">
+        <div class="filter-item">
+          <label>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <div class="checkbox-wrapper">
+              <input type="checkbox" id="highlightKeywords">
+              <div class="checkbox-custom">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </div>
+            </div>
+            <span class="filter-text">Highlight keywords in job descriptions</span>
+          </label>
+        </div>
+        <div class="keyword-legend">
+          <span class="legend-item legend-technical">Technical</span>
+          <span class="legend-item legend-data">Data/AI</span>
+          <span class="legend-item legend-business">Business</span>
+          <span class="legend-item legend-pharma">Pharma</span>
+          <span class="legend-item legend-science">Science</span>
+          <span class="legend-item legend-requirements">Requirements</span>
+          <span class="legend-item legend-softSkills">Soft Skills</span>
+          <span class="legend-item legend-benefits">Benefits</span>
+        </div>
+        <div class="keyword-legend">
+          <span class="legend-item legend-noSponsorship">No Sponsorship</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+      <div class="section-header">
+        <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="20" x2="12" y2="10"/>
+          <line x1="18" y1="20" x2="18" y2="4"/>
+          <line x1="6" y1="20" x2="6" y2="14"/>
+        </svg>
+        <h2>Today's Statistics</h2>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number" id="sessionScanned">0</div>
+          <div class="stat-label">Scanned</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" id="sessionFiltered">0</div>
+          <div class="stat-label">Filtered</div>
+        </div>
+      </div>
+      <div class="stat-breakdown">
+        <div class="stat-item">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="1" x2="12" y2="23"/>
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+          </svg>
+          <span><span class="stat-value" id="statNoSalary">0</span> no salary</span>
+        </div>
+        <div class="stat-item">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+          <span><span class="stat-value" id="statOldJobs">0</span> old</span>
+        </div>
+        <div class="stat-item">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"/>
+            <polyline points="1 20 1 14 7 14"/>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+          </svg>
+          <span><span class="stat-value" id="statRepost">0</span> repost</span>
+        </div>
+        <div class="stat-item">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+            <line x1="12" y1="9" x2="12" y2="13"/>
+            <line x1="12" y1="17" x2="12.01" y2="17"/>
+          </svg>
+          <span><span class="stat-value" id="statMismatch">0</span> mismatch</span>
+        </div>
+        <div class="stat-item">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+          </svg>
+          <span><span class="stat-value" id="statEasyApply">0</span> easy apply</span>
+        </div>
+      </div>
+      <div class="stat-total">
+        <div class="stat-total-item">
+          <span>All time:</span>
+          <span class="stat-total-value" id="totalScanned">0</span>
+          <span>scanned</span>
+        </div>
+        <div class="stat-total-item">
+          <span class="stat-total-value" id="totalFiltered">0</span>
+          <span>filtered</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clear History Button -->
+    <button id="clearHistory" class="btn-clear">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="3 6 5 6 21 6"/>
+        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+      </svg>
+      <span>Clear History</span>
+    </button>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
